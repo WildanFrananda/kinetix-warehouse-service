@@ -161,6 +161,12 @@ module Fleet; end
 # pkg:gem/kinetix-contracts#fleet/v1/fleet_pb.rb:17
 module Fleet::V1; end
 
+# pkg:gem/kinetix-contracts#fleet/v1/fleet_pb.rb:24
+class Fleet::V1::AnonymizedDispatchCourier < ::Google::Protobuf::AbstractMessage; end
+
+# pkg:gem/kinetix-contracts#fleet/v1/fleet_pb.rb:23
+class Fleet::V1::AnonymizedDispatchOrder < ::Google::Protobuf::AbstractMessage; end
+
 # pkg:gem/kinetix-contracts#fleet/v1/fleet_services_pb.rb:9
 module Fleet::V1::CourierTelemetryService; end
 
@@ -172,19 +178,25 @@ class Fleet::V1::CourierTelemetryService::Service
   # pkg:gem/kinetix-contracts#fleet/v1/fleet_services_pb.rb:18
   def dispatch_courier(*); end
 
+  # pkg:gem/kinetix-contracts#fleet/v1/fleet_services_pb.rb:20
+  def get_dispatch_shadow_snapshot(*); end
+
   # pkg:gem/kinetix-contracts#fleet/v1/fleet_services_pb.rb:19
   def stream_driver_location(*); end
 end
 
-# pkg:gem/kinetix-contracts#fleet/v1/fleet_services_pb.rb:22
+# pkg:gem/kinetix-contracts#fleet/v1/fleet_services_pb.rb:23
 class Fleet::V1::CourierTelemetryService::Stub < ::GRPC::ClientStub
-  # pkg:gem/kinetix-contracts#fleet/v1/fleet_services_pb.rb:22
+  # pkg:gem/kinetix-contracts#fleet/v1/fleet_services_pb.rb:23
   def initialize(host, creds, **kw); end
 
-  # pkg:gem/kinetix-contracts#fleet/v1/fleet_services_pb.rb:22
+  # pkg:gem/kinetix-contracts#fleet/v1/fleet_services_pb.rb:23
   def dispatch_courier(req, metadata = T.unsafe(nil)); end
 
-  # pkg:gem/kinetix-contracts#fleet/v1/fleet_services_pb.rb:22
+  # pkg:gem/kinetix-contracts#fleet/v1/fleet_services_pb.rb:23
+  def get_dispatch_shadow_snapshot(req, metadata = T.unsafe(nil)); end
+
+  # pkg:gem/kinetix-contracts#fleet/v1/fleet_services_pb.rb:23
   def stream_driver_location(reqs, metadata = T.unsafe(nil), &blk); end
 end
 
@@ -200,11 +212,20 @@ class Fleet::V1::DriverLocationAck < ::Google::Protobuf::AbstractMessage; end
 # pkg:gem/kinetix-contracts#fleet/v1/fleet_pb.rb:20
 class Fleet::V1::DriverLocationPing < ::Google::Protobuf::AbstractMessage; end
 
+# pkg:gem/kinetix-contracts#fleet/v1/fleet_pb.rb:22
+class Fleet::V1::GetDispatchShadowSnapshotRequest < ::Google::Protobuf::AbstractMessage; end
+
+# pkg:gem/kinetix-contracts#fleet/v1/fleet_pb.rb:25
+class Fleet::V1::GetDispatchShadowSnapshotResponse < ::Google::Protobuf::AbstractMessage; end
+
 # pkg:gem/kinetix-contracts#fulfillment/v1/fulfillment_pb.rb:16
 module Fulfillment; end
 
 # pkg:gem/kinetix-contracts#fulfillment/v1/fulfillment_pb.rb:17
 module Fulfillment::V1; end
+
+# pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:26
+class Fulfillment::V1::AnonymizedWaveTask < ::Google::Protobuf::AbstractMessage; end
 
 # pkg:gem/kinetix-contracts#fulfillment/v1/fulfillment_services_pb.rb:9
 module Fulfillment::V1::BinStockService; end
@@ -245,10 +266,10 @@ class Fulfillment::V1::BinStockService::Stub < ::GRPC::ClientStub
   def reserve_stock(req, metadata = T.unsafe(nil)); end
 end
 
-# pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:22
+# pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:23
 class Fulfillment::V1::CancelFulfillmentTaskRequest < ::Google::Protobuf::AbstractMessage; end
 
-# pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:23
+# pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:24
 class Fulfillment::V1::CancelFulfillmentTaskResponse < ::Google::Protobuf::AbstractMessage; end
 
 # pkg:gem/kinetix-contracts#fulfillment/v1/fulfillment_pb.rb:30
@@ -269,10 +290,10 @@ class Fulfillment::V1::CheckBinStockRequest < ::Google::Protobuf::AbstractMessag
 # pkg:gem/kinetix-contracts#fulfillment/v1/fulfillment_pb.rb:21
 class Fulfillment::V1::CheckBinStockResponse < ::Google::Protobuf::AbstractMessage; end
 
-# pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:20
+# pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:21
 class Fulfillment::V1::CreateFulfillmentTaskRequest < ::Google::Protobuf::AbstractMessage; end
 
-# pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:21
+# pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:22
 class Fulfillment::V1::CreateFulfillmentTaskResponse < ::Google::Protobuf::AbstractMessage; end
 
 # pkg:gem/kinetix-contracts#fulfillment/v1/fulfillment_pb.rb:26
@@ -314,7 +335,7 @@ class Fulfillment::V1::FulfillmentService::Stub < ::GRPC::ClientStub
   def get_order_status(req, metadata = T.unsafe(nil)); end
 end
 
-# pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:19
+# pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:20
 class Fulfillment::V1::FulfillmentTaskLine < ::Google::Protobuf::AbstractMessage; end
 
 # pkg:gem/kinetix-contracts#fulfillment/v1/task_services_pb.rb:9
@@ -331,22 +352,28 @@ class Fulfillment::V1::FulfillmentTaskService::Service
   # pkg:gem/kinetix-contracts#fulfillment/v1/task_services_pb.rb:18
   def create_fulfillment_task(*); end
 
+  # pkg:gem/kinetix-contracts#fulfillment/v1/task_services_pb.rb:21
+  def get_wave_snapshot(*); end
+
   # pkg:gem/kinetix-contracts#fulfillment/v1/task_services_pb.rb:20
   def record_courier_awb(*); end
 end
 
-# pkg:gem/kinetix-contracts#fulfillment/v1/task_services_pb.rb:23
+# pkg:gem/kinetix-contracts#fulfillment/v1/task_services_pb.rb:24
 class Fulfillment::V1::FulfillmentTaskService::Stub < ::GRPC::ClientStub
-  # pkg:gem/kinetix-contracts#fulfillment/v1/task_services_pb.rb:23
+  # pkg:gem/kinetix-contracts#fulfillment/v1/task_services_pb.rb:24
   def initialize(host, creds, **kw); end
 
-  # pkg:gem/kinetix-contracts#fulfillment/v1/task_services_pb.rb:23
+  # pkg:gem/kinetix-contracts#fulfillment/v1/task_services_pb.rb:24
   def cancel_fulfillment_task(req, metadata = T.unsafe(nil)); end
 
-  # pkg:gem/kinetix-contracts#fulfillment/v1/task_services_pb.rb:23
+  # pkg:gem/kinetix-contracts#fulfillment/v1/task_services_pb.rb:24
   def create_fulfillment_task(req, metadata = T.unsafe(nil)); end
 
-  # pkg:gem/kinetix-contracts#fulfillment/v1/task_services_pb.rb:23
+  # pkg:gem/kinetix-contracts#fulfillment/v1/task_services_pb.rb:24
+  def get_wave_snapshot(req, metadata = T.unsafe(nil)); end
+
+  # pkg:gem/kinetix-contracts#fulfillment/v1/task_services_pb.rb:24
   def record_courier_awb(req, metadata = T.unsafe(nil)); end
 end
 
@@ -356,10 +383,16 @@ class Fulfillment::V1::GetOrderStatusRequest < ::Google::Protobuf::AbstractMessa
 # pkg:gem/kinetix-contracts#fulfillment/v1/fulfillment_pb.rb:29
 class Fulfillment::V1::GetOrderStatusResponse < ::Google::Protobuf::AbstractMessage; end
 
-# pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:17
-class Fulfillment::V1::RecordCourierAwbRequest < ::Google::Protobuf::AbstractMessage; end
+# pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:25
+class Fulfillment::V1::GetWaveSnapshotRequest < ::Google::Protobuf::AbstractMessage; end
+
+# pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:27
+class Fulfillment::V1::GetWaveSnapshotResponse < ::Google::Protobuf::AbstractMessage; end
 
 # pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:18
+class Fulfillment::V1::RecordCourierAwbRequest < ::Google::Protobuf::AbstractMessage; end
+
+# pkg:gem/kinetix-contracts#fulfillment/v1/task_pb.rb:19
 class Fulfillment::V1::RecordCourierAwbResponse < ::Google::Protobuf::AbstractMessage; end
 
 # pkg:gem/kinetix-contracts#fulfillment/v1/fulfillment_pb.rb:24
@@ -379,6 +412,38 @@ module Identity; end
 
 # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:17
 module Identity::V1; end
+
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:37
+module Identity::V1::CourierStatus
+  class << self
+    # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:37
+    def descriptor; end
+
+    # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:37
+    def lookup(_arg0); end
+
+    # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:37
+    def resolve(_arg0); end
+  end
+end
+
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:37
+Identity::V1::CourierStatus::COURIER_STATUS_APPROVED = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:37
+Identity::V1::CourierStatus::COURIER_STATUS_PENDING = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:37
+Identity::V1::CourierStatus::COURIER_STATUS_REJECTED = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:37
+Identity::V1::CourierStatus::COURIER_STATUS_UNSPECIFIED = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:33
+class Identity::V1::GetCourierStandingRequest < ::Google::Protobuf::AbstractMessage; end
+
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:34
+class Identity::V1::GetCourierStandingResponse < ::Google::Protobuf::AbstractMessage; end
 
 # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:25
 class Identity::V1::GetMerchantInfoRequest < ::Google::Protobuf::AbstractMessage; end
@@ -406,6 +471,9 @@ class Identity::V1::IdentityService::Service
   include ::GRPC::GenericService
   extend ::GRPC::GenericService::Dsl
 
+  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:22
+  def get_courier_standing(*); end
+
   # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:21
   def get_merchant_info(*); end
 
@@ -415,37 +483,40 @@ class Identity::V1::IdentityService::Service
   # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:20
   def get_user_profile(*); end
 
-  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:23
+  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:24
   def merchants_changed_since(*); end
 
   # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:18
   def resolve_principal(*); end
 
-  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:22
+  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:23
   def validate_token(*); end
 end
 
-# pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:26
+# pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:27
 class Identity::V1::IdentityService::Stub < ::GRPC::ClientStub
-  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:26
+  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:27
   def initialize(host, creds, **kw); end
 
-  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:26
+  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:27
+  def get_courier_standing(req, metadata = T.unsafe(nil)); end
+
+  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:27
   def get_merchant_info(req, metadata = T.unsafe(nil)); end
 
-  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:26
+  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:27
   def get_principal(req, metadata = T.unsafe(nil)); end
 
-  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:26
+  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:27
   def get_user_profile(req, metadata = T.unsafe(nil)); end
 
-  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:26
+  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:27
   def merchants_changed_since(req, metadata = T.unsafe(nil)); end
 
-  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:26
+  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:27
   def resolve_principal(req, metadata = T.unsafe(nil)); end
 
-  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:26
+  # pkg:gem/kinetix-contracts#identity/v1/identity_services_pb.rb:27
   def validate_token(req, metadata = T.unsafe(nil)); end
 end
 
@@ -455,33 +526,33 @@ class Identity::V1::MerchantCursor < ::Google::Protobuf::AbstractMessage; end
 # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:30
 class Identity::V1::MerchantRecord < ::Google::Protobuf::AbstractMessage; end
 
-# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:34
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:36
 module Identity::V1::MerchantStatus
   class << self
-    # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:34
+    # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:36
     def descriptor; end
 
-    # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:34
+    # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:36
     def lookup(_arg0); end
 
-    # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:34
+    # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:36
     def resolve(_arg0); end
   end
 end
 
-# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:34
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:36
 Identity::V1::MerchantStatus::MERCHANT_STATUS_CLOSED = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:34
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:36
 Identity::V1::MerchantStatus::MERCHANT_STATUS_PENDING = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:34
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:36
 Identity::V1::MerchantStatus::MERCHANT_STATUS_SUSPENDED = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:34
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:36
 Identity::V1::MerchantStatus::MERCHANT_STATUS_UNSPECIFIED = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:34
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:36
 Identity::V1::MerchantStatus::MERCHANT_STATUS_VERIFIED = T.let(T.unsafe(nil), Integer)
 
 # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:31
@@ -490,36 +561,36 @@ class Identity::V1::MerchantsChangedSinceRequest < ::Google::Protobuf::AbstractM
 # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:32
 class Identity::V1::MerchantsChangedSinceResponse < ::Google::Protobuf::AbstractMessage; end
 
-# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:33
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:35
 module Identity::V1::PrincipalKind
   class << self
-    # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:33
+    # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:35
     def descriptor; end
 
-    # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:33
+    # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:35
     def lookup(_arg0); end
 
-    # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:33
+    # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:35
     def resolve(_arg0); end
   end
 end
 
-# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:33
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:35
 Identity::V1::PrincipalKind::PRINCIPAL_KIND_CUSTOMER = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:33
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:35
 Identity::V1::PrincipalKind::PRINCIPAL_KIND_DRIVER = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:33
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:35
 Identity::V1::PrincipalKind::PRINCIPAL_KIND_MERCHANT = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:33
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:35
 Identity::V1::PrincipalKind::PRINCIPAL_KIND_SERVICE = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:33
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:35
 Identity::V1::PrincipalKind::PRINCIPAL_KIND_STAFF = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:33
+# pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:35
 Identity::V1::PrincipalKind::PRINCIPAL_KIND_UNSPECIFIED = T.let(T.unsafe(nil), Integer)
 
 # pkg:gem/kinetix-contracts#identity/v1/identity_pb.rb:19

@@ -35,4 +35,13 @@ module FulfillmentTaskRepositoryInterface
 
   sig { abstract.params(task_id: Integer).returns(Integer) }
   def lines_remaining(task_id:); end
+
+  sig { abstract.params(limit: Integer).returns(T::Array[FulfillmentTask]) }
+  def pending_wave_tasks(limit:); end
+
+  sig { abstract.returns(Integer) }
+  def count_pending_wave_tasks; end
+
+  sig { abstract.params(skus: T::Array[String]).returns(T::Hash[String, String]) }
+  def zones_for_skus(skus:); end
 end

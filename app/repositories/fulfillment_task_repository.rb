@@ -93,4 +93,42 @@ class FulfillmentTaskRepository < BaseRepository
   def lines_remaining(task_id:)
     FulfillmentTaskLine.where(fulfillment_task_id: task_id, scanned_at: nil).count
   end
+
+  sig { override.params(limit: Integer).returns(T::Array[FulfillmentTask]) }
+  def pending_wave_tasks(limit:)
+    T.cast(
+      model
+        .where(status: TO_PACK)
+        .includes(:fulfillment_task_lines)
+        .order(same_day_cutoff_at: :asc, id: :asc)
+        .limit(limit)
+        .to_a,
+      T::Array[FulfillmentTask]
+    )
+  end
+
+  sig { override.returns(Integer) }
+  def count_pending_wave_tasks
+    model.where(status: TO_PACK).count
+  end
+
+  sig { override.params(skus: T::Array[String]).returns(T::Hash[String, String]) }
+  def zones_for_skus(skus:)
+    unique_skus = skus.reject(&:empty?).uniq
+    return {} if unique_skus.empty?
+
+    rows = BinInventory
+      .joins(:warehouse_bin)
+      .where(sku: unique_skus)
+      .order(Arel.sql("bin_inventories.quantity DESC, warehouse_bins.id ASC"))
+      .pluck("bin_inventories.sku", "warehouse_bins.zone")
+
+    mapping = T.let({}, T::Hash[String, String])
+    rows.each do |row|
+      sku = T.cast(row[0], String)
+      zone = T.cast(row[1], String)
+      mapping[sku] = zone unless mapping.key?(sku)
+    end
+    mapping
+  end
 end
