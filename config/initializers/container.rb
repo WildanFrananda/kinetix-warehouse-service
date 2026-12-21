@@ -26,6 +26,11 @@ Container.register(:task_lookup_service) do
     task_repository: Container[:fulfillment_task_repository]
   )
 end
+Container.register(:wave_snapshot_service) do
+  Fulfillment::WaveSnapshotService.new(
+    task_repository: Container[:fulfillment_task_repository]
+  )
+end
 
 Container.register(:stock_ledger_service) do
   Inventory::StockLedgerService.new(repository: Container[:stock_ledger_repository])

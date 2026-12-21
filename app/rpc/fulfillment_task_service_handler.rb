@@ -118,6 +118,33 @@ module Rpc
       refuse_awb("AWB_REFUSED", AWB_TAKEN)
     end
 
+    sig do
+      params(
+        req: Fulfillment::V1::GetWaveSnapshotRequest,
+        _call: T.nilable(GRPC::ActiveCall::SingleReqView)
+      ).returns(Fulfillment::V1::GetWaveSnapshotResponse)
+    end
+    def get_wave_snapshot(req, _call)
+      service = T.let(Container[:wave_snapshot_service], Fulfillment::WaveSnapshotService)
+      result = service.call(max_tasks: req.max_tasks)
+      data = T.cast(result.data, Fulfillment::WaveSnapshotService::WaveSnapshotData)
+
+      Fulfillment::V1::GetWaveSnapshotResponse.new(
+        tasks: data.tasks.map do |node|
+          Fulfillment::V1::AnonymizedWaveTask.new(
+            task_index: node.task_index,
+            zone_id: node.zone_id,
+            urgency_bias: node.urgency_bias
+          )
+        end,
+        total_pending_tasks: data.total_pending_tasks,
+        captured_at: Google::Protobuf::Timestamp.new(
+          seconds: data.captured_at.to_i,
+          nanos: data.captured_at.nsec
+        )
+      )
+    end
+
     private
 
     sig { params(principal_id: String).returns(T.nilable(FulfillmentSetting)) }
